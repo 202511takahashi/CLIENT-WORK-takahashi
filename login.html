@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ログイン | Growbit Garden</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body class="auth-page login-page">
+  <div class="auth-shell">
+    <a href="index.html" class="auth-home-link">トップへ戻る</a>
+
+    <div class="auth-container login-layout">
+      <div class="auth-visual login-visual">
+        <a href="index.html" class="auth-brand" aria-label="Growbit Garden トップページへ戻る">
+          <img src="images/logo-chick.png" class="logo-icon" alt="" />
+          <span>Growbit Garden</span>
+        </a>
+        <div class="visual-circle">
+          <img src="images/hero-boy.png" alt="イラスト" />
+        </div>
+        <h2>おかえりなさい</h2>
+        <p>今日の学びも、コツコツ育てていこう。</p>
+      </div>
+
+      <div class="auth-form">
+        <h1>ログイン</h1>
+        <p class="auth-description">
+          記録を再開すると、これまでの積み重ねや今週の学びをすぐに見返せます。
+        </p>
+        <section class="theme-selector" aria-labelledby="login-theme-title">
+          <div class="theme-selector-head">
+            <p class="theme-kicker">UIテーマ</p>
+            <h2 id="login-theme-title">学習スタイルを選択</h2>
+          </div>
+          <div class="theme-card-list" role="radiogroup" aria-label="UIテーマ">
+            <label class="theme-option">
+              <input class="theme-radio" type="radio" name="login-theme" value="soft" checked />
+              <span class="theme-card theme-card-soft">
+                <span class="theme-title"><span aria-hidden="true">🌱</span> Soft Garden</span>
+                <span class="theme-description">やさしく続けたい方に</span>
+              </span>
+            </label>
+            <label class="theme-option">
+              <input class="theme-radio" type="radio" name="login-theme" value="focus" />
+              <span class="theme-card theme-card-focus">
+                <span class="theme-title"><span aria-hidden="true">🌿</span> Focus Garden</span>
+                <span class="theme-description">集中して取り組みたい方に</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <form class="auth-redirect-form" action="dashboard.html" method="get" data-redirect="dashboard.html">
+          <label for="login-email">メールアドレス</label>
+          <input id="login-email" name="email" type="email" placeholder="example@mail.com" required />
+
+          <label for="login-password">パスワード</label>
+          <input id="login-password" name="password" type="password" placeholder="••••••••" required />
+
+          <div class="form-options">
+            <label><input type="checkbox" /> ログイン状態を保持</label>
+            <a href="#" class="link-forgot">パスワードを忘れた？</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary wide">ログイン</button>
+        </form>
+
+        <p class="auth-link">
+          アカウントをお持ちでない方
+        </p>
+
+        <a href="signup.html" class="register-btn">新規登録する</a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

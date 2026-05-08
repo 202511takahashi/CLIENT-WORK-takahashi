@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ダッシュボード | Growbit Garden</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body class="app-page">
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="Growbit Garden トップページへ戻る">
+      <img src="images/logo-chick.png" class="logo-icon" alt="" />
+      <span class="logo-text">Growbit Garden</span>
+      <img src="images/logo-chick (2).png" class="logo-icon" alt="" />
+    </a>
+
+    <nav class="header-buttons">
+      <a href="index.html" class="btn btn-outline">トップ</a>
+      <a href="records.html" class="btn btn-outline">記録一覧</a>
+      <a href="signup.html" class="btn btn-primary">新しく始める</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section class="section-card dashboard-hero">
+      <div class="dashboard-hero-copy">
+        <p class="hero-badge">Welcome Back</p>
+        <h1>今週の学びは、いいペースで育っています。</h1>
+        <p>
+          今日も1件記録するだけで、継続の流れがまたひとつ積み上がります。
+          まずは最近のログを見返して、次の一歩を軽やかに始めましょう。
+        </p>
+        <div class="hero-actions">
+          <a href="records.html" class="btn btn-primary">記録を見にいく</a>
+          <a href="index.html" class="btn btn-outline">サービス紹介へ戻る</a>
+        </div>
+      </div>
+
+      <div class="dashboard-panel">
+        <p class="dashboard-panel-label">Today&apos;s Focus</p>
+        <ul class="dashboard-focus-list">
+          <li>英語の復習を20分だけでも進める</li>
+          <li>資格勉強の苦手分野を1トピック整理する</li>
+          <li>最後にひとことメモで手応えを残す</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="dashboard-stats-grid">
+      <article class="section-card stat-card">
+        <p class="stat-label">継続日数</p>
+        <strong>18日</strong>
+        <span>先週から +4日</span>
+      </article>
+      <article class="section-card stat-card">
+        <p class="stat-label">総学習時間</p>
+        <strong>24.5時間</strong>
+        <span>今月の累計</span>
+      </article>
+      <article class="section-card stat-card">
+        <p class="stat-label">今週の記録数</p>
+        <strong>6件</strong>
+        <span>土日もペース良く継続</span>
+      </article>
+      <article class="section-card stat-card">
+        <p class="stat-label">よく使うカテゴリ</p>
+        <strong>英語</strong>
+        <span>次点: 資格勉強</span>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <section class="section-card dashboard-section">
+        <div class="section-heading-inline">
+          <div>
+            <p class="section-label">Latest Records</p>
+            <h2>最近の記録</h2>
+          </div>
+          <a href="records.html" class="text-link">一覧を見る</a>
+        </div>
+
+        <div class="dashboard-log-list">
+          <article class="dashboard-log-item">
+            <div>
+              <p class="dashboard-log-date">4/15</p>
+              <h3>1週間の学習ログ整理</h3>
+              <p>今週できたことと、無理なく続けられる来週の計画を見直し。</p>
+            </div>
+            <span class="dashboard-log-time">25分</span>
+          </article>
+          <article class="dashboard-log-item">
+            <div>
+              <p class="dashboard-log-date">4/14</p>
+              <h3>ITパスポート過去問 30問</h3>
+              <p>ミスの傾向が見えてきて、復習ポイントがかなり明確になった。</p>
+            </div>
+            <span class="dashboard-log-time">65分</span>
+          </article>
+          <article class="dashboard-log-item">
+            <div>
+              <p class="dashboard-log-date">4/13</p>
+              <h3>HTML/CSS 模写コーディング</h3>
+              <p>余白とカードのまとまりを意識して、見た目の完成度がアップ。</p>
+            </div>
+            <span class="dashboard-log-time">70分</span>
+          </article>
+          <article class="dashboard-log-item">
+            <div>
+              <p class="dashboard-log-date">4/12</p>
+              <h3>英文法 Unit 5 復習</h3>
+              <p>時制の整理が進んで、前よりも迷わず選べる問題が増えた。</p>
+            </div>
+            <span class="dashboard-log-time">45分</span>
+          </article>
+        </div>
+      </section>
+
+      <aside class="dashboard-side">
+        <section class="section-card dashboard-section">
+          <p class="section-label">Learning Categories</p>
+          <h2>カテゴリ例</h2>
+          <div class="chip-list">
+            <span class="chip">英語</span>
+            <span class="chip">資格勉強</span>
+            <span class="chip">数学</span>
+            <span class="chip">読書</span>
+            <span class="chip">プログラミング</span>
+            <span class="chip">ふり返り</span>
+          </div>
+        </section>
+
+        <section class="section-card dashboard-section">
+          <p class="section-label">Next Step</p>
+          <h2>次にやること</h2>
+          <ul class="dashboard-task-list">
+            <li>英単語を3セット復習する</li>
+            <li>資格勉強の間違いノートを1ページ更新</li>
+            <li>学習後に気づきを1行だけ残す</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="images/logo-chick.png" class="logo-icon" alt="" />
+      <span class="logo-text">Growbit Garden</span>
+      <img src="images/logo-chick (2).png" class="logo-icon" alt="" />
+    </div>
+
+    <div class="footer-menu">
+      <h3>メニュー</h3>
+      <div class="footer-links">
+        <a href="records.html" class="btn btn-outline small">記録一覧</a>
+        <a href="faq.html" class="btn btn-outline small">FAQ</a>
+        <a href="contact.html" class="btn btn-outline small">問い合わせ</a>
+      </div>
+    </div>
+
+    <p class="copyright">© 2026 Growbit Garden</p>
+  </footer>
+</body>
+
+</html>

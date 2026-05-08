@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ダッシュボード | Growbit Garden</title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+  <script th:src="@{/theme.js}" defer></script>
+  <script th:src="@{/script.js}" defer></script>
+</head>
+<body class="app-page theme-soft" th:class="|app-page theme-${theme}|" th:data-server-course="${theme == 'focus' ? 'calm' : 'cute'}" th:data-server-theme="${theme == 'focus' ? 'calm' : 'cute'}">
+  <header class="site-header app-header home-header">
+    <a th:href="@{/}" class="logo">
+      <img th:src="@{/images/logo-chick.png}" class="logo-icon" alt="" />
+      <span class="logo-text">Growbit Garden</span>
+      <img th:src="@{/images/logo-chick (2).png}" class="logo-icon" alt="" />
+    </a>
+    <div th:replace="~{fragments/course-switcher :: courseSwitcher('header-course-switcher')}"></div>
+    <nav class="header-buttons app-nav">
+      <a href="#new-record" class="btn btn-primary">
+        <span data-course-content="cute" th:hidden="${theme == 'focus'}">記録を書く</span>
+        <span data-course-content="calm" th:hidden="${theme != 'focus'}">静かに記録する</span>
+      </a>
+      <a th:href="@{/records}" class="btn btn-outline">記録一覧</a>
+      <a th:href="@{/mypage}" class="btn btn-outline">マイページ</a>
+      <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="btn btn-soft">ログアウト</button>
+      </form>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section class="section-card dashboard-hero app-hero home-hero">
+      <div class="dashboard-hero-copy">
+        <div class="home-hero-topline">
+          <p class="hero-badge">Home</p>
+          <span class="home-course-pill" data-course-current-label data-theme-current-label th:text="${theme == 'focus' ? '落ち着きコース' : 'かわいいコース'}">かわいいコース</span>
+        </div>
+        <h1 data-course-content="cute" th:hidden="${theme == 'focus'}"><span class="user-name-highlight" th:text="${loginUser.name}">はなこ</span>さん、<br class="home-mobile-break" />今日の学びを楽しく<br class="home-mobile-break" />育てましょう。</h1>
+        <h1 data-course-content="calm" th:hidden="${theme != 'focus'}"><span class="user-name-highlight" th:text="${loginUser.name}">はなこ</span>さん、<br class="home-mobile-break" />今日も少しずつ<br class="home-mobile-break" />整えていきましょう。</h1>
+        <p data-course-content="cute" th:hidden="${theme == 'focus'}">日付、カテゴリ、学習内容、時間、ひとことメモを登録すると、あなたの小さな成長がガーデンに少しずつ増えていきます。</p>
+        <p data-course-content="calm" th:hidden="${theme != 'focus'}">日付、カテゴリ、学習内容、時間、ひとことメモを静かに整えることで、集中の流れと習慣化の歩みを落ち着いて見返せます。</p>
+        <div class="home-course-note" data-course-content="cute" th:hidden="${theme == 'focus'}">
+          <span class="home-note-icon" aria-hidden="true"></span>
+          <p>かわいいコースでは、明るいカードと丸みのあるボタンで、気軽に続けやすいホームにしています。</p>
+        </div>
+        <div class="home-course-note" data-course-content="calm" th:hidden="${theme != 'focus'}">
+          <span class="home-note-icon" aria-hidden="true"></span>
+          <p>落ち着きコースでは、広めの余白と穏やかなカードで、自分のペースの記録に向き合えるホームにしています。</p>
+        </div>
+        <div class="focus-routine-list" data-course-content="calm" th:hidden="${theme != 'focus'}">
+          <span>整える</span>
+          <span>静かに記録</span>
+          <span>自分のペース</span>
+        </div>
+        <div class="hero-actions dashboard-hero-actions">
+          <a href="#new-record" class="btn btn-primary">
+            <span data-course-content="cute" th:hidden="${theme == 'focus'}">今日の記録を書く</span>
+            <span data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返りを書く</span>
+          </a>
+          <a th:href="@{/mypage}" class="btn btn-outline">
+            <span data-course-content="cute" th:hidden="${theme == 'focus'}">自分の記録を見る</span>
+            <span data-course-content="calm" th:hidden="${theme != 'focus'}">静かに見返す</span>
+          </a>
+        </div>
+      </div>
+      <aside class="dashboard-panel garden-panel home-overview-card">
+        <div class="home-overview-head">
+          <div>
+            <p class="dashboard-panel-label">Current Course</p>
+            <h2 data-course-current-label data-theme-current-label th:text="${theme == 'focus' ? '落ち着きコース' : 'かわいいコース'}">かわいいコース</h2>
+          </div>
+          <span class="home-overview-mark" aria-hidden="true"></span>
+        </div>
+        <div class="focus-illustration" data-course-content="calm" th:hidden="${theme != 'focus'}">
+          <img th:src="@{/images/calm-study-corner.svg}" alt="植物、本、ノートが並ぶ落ち着いた学習デスクのイラスト" />
+        </div>
+        <div class="dashboard-panel-visual soft-garden-illustration" data-course-content="cute" th:hidden="${theme == 'focus'}">
+          <img th:src="@{/images/feature-growth.png}" alt="" />
+        </div>
+        <p class="dashboard-panel-label">Today’s Progress</p>
+        <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">続けるほど、学びの芽がかわいく育ちます。</h2>
+        <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の進捗を、無理なく習慣にします。</h2>
+        <p class="focus-panel-note" data-course-content="calm" th:hidden="${theme != 'focus'}">短くても残すことで、明日の集中へ戻りやすくなります。</p>
+        <div class="home-streak-card">
+          <span>現在の継続</span>
+          <strong th:text="|${summary.streakDays()}日|">3日</strong>
+        </div>
+        <div class="dashboard-focus-cards home-mini-stats">
+          <article class="dashboard-focus-card">
+            <span>継続</span>
+            <strong th:text="|${summary.streakDays()}日|">3日</strong>
+          </article>
+          <article class="dashboard-focus-card">
+            <span>合計</span>
+            <strong th:text="|${summary.totalMinutes()}分|">160分</strong>
+          </article>
+          <article class="dashboard-focus-card">
+            <span>今週</span>
+            <strong th:text="|${summary.thisWeekCount()}件|">3件</strong>
+          </article>
+        </div>
+        <p class="dashboard-panel-note" th:if="${summary.totalCount() == 0}">まずは1件、今日の学びを残してみましょう。</p>
+      </aside>
+    </section>
+
+    <section class="home-section-heading">
+      <div>
+        <p class="section-label">Overview</p>
+        <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">今日見るところ</h2>
+        <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返り</h2>
+      </div>
+      <span class="records-count">記録・統計・継続をまとめて確認</span>
+    </section>
+
+    <section class="dashboard-stats-grid home-stats-grid">
+      <article class="section-card stat-card">
+        <div class="stat-card-head">
+          <span class="stat-icon">Day</span>
+          <p class="stat-label">現在の継続</p>
+        </div>
+        <strong th:text="|${summary.streakDays()}日|">3日</strong>
+        <span>今日または昨日から続く記録日数</span>
+      </article>
+      <article class="section-card stat-card">
+        <div class="stat-card-head">
+          <span class="stat-icon">Min</span>
+          <p class="stat-label">総学習時間</p>
+        </div>
+        <strong th:text="|${summary.totalMinutes()}分|">160分</strong>
+        <span>これまでの記録の合計</span>
+      </article>
+      <article class="section-card stat-card">
+        <div class="stat-card-head">
+          <span class="stat-icon">Week</span>
+          <p class="stat-label">今週の記録</p>
+        </div>
+        <strong th:text="|${summary.thisWeekCount()}件|">3件</strong>
+        <span>直近7日間の投稿数</span>
+      </article>
+      <article class="section-card stat-card">
+        <div class="stat-card-head">
+          <span class="stat-icon">Log</span>
+          <p class="stat-label">総投稿数</p>
+        </div>
+        <strong th:text="|${summary.totalCount()}件|">3件</strong>
+        <span>マイページに保存された記録</span>
+      </article>
+    </section>
+
+    <section class="home-action-grid" aria-label="主な操作">
+      <a href="#new-record" class="home-action-card home-action-primary">
+        <span class="home-action-icon" aria-hidden="true"></span>
+        <span class="home-action-body">
+          <strong data-course-content="cute" th:hidden="${theme == 'focus'}">今日の記録を入力</strong>
+          <strong data-course-content="calm" th:hidden="${theme != 'focus'}">静かに記録する</strong>
+          <span data-course-content="cute" th:hidden="${theme == 'focus'}">学習内容と時間をすぐに残せます。</span>
+          <span data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返りを短く整えて残せます。</span>
+        </span>
+      </a>
+      <a th:href="@{/mypage}" class="home-action-card">
+        <span class="home-action-icon" aria-hidden="true"></span>
+        <span class="home-action-body">
+          <strong data-course-content="cute" th:hidden="${theme == 'focus'}">統計と履歴を見る</strong>
+          <strong data-course-content="calm" th:hidden="${theme != 'focus'}">自分のペースで続ける</strong>
+          <span data-course-content="cute" th:hidden="${theme == 'focus'}">自分の記録、継続日数、カテゴリ別の積み重ねを確認できます。</span>
+          <span data-course-content="calm" th:hidden="${theme != 'focus'}">継続日数とカテゴリの偏りを落ち着いて確認できます。</span>
+        </span>
+      </a>
+      <a th:href="@{/records}" class="home-action-card">
+        <span class="home-action-icon" aria-hidden="true"></span>
+        <span class="home-action-body">
+          <strong data-course-content="cute" th:hidden="${theme == 'focus'}">みんなの記録へ</strong>
+          <strong data-course-content="calm" th:hidden="${theme != 'focus'}">記録の流れを見る</strong>
+          <span data-course-content="cute" th:hidden="${theme == 'focus'}">他の学習ログから続け方のヒントを探せます。</span>
+          <span data-course-content="calm" th:hidden="${theme != 'focus'}">記録一覧から、続け方のヒントを静かに探せます。</span>
+        </span>
+      </a>
+    </section>
+
+    <div class="flash-message success record-complete-message" th:if="${successMessage}" th:text="${successMessage}">成功</div>
+
+    <section class="dashboard-grid dashboard-grid-wide">
+      <section class="section-card dashboard-section record-entry-section" id="new-record">
+        <div class="section-heading-inline">
+          <div>
+            <p class="section-label">New Record</p>
+            <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">記録投稿フォーム</h2>
+            <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返り</h2>
+          </div>
+        </div>
+        <div class="record-form-intro">
+          <p data-course-content="cute" th:hidden="${theme == 'focus'}">今日できたことを少しだけ残して、学びのガーデンを育てましょう。</p>
+          <p data-course-content="calm" th:hidden="${theme != 'focus'}">集中した内容を短く整理して、次の学習に戻りやすい記録にしましょう。</p>
+          <div class="record-form-steps" aria-label="入力の流れ">
+            <span>日付</span>
+            <span>内容</span>
+            <span>時間</span>
+            <span>メモ</span>
+          </div>
+        </div>
+        <form th:action="@{/records}" th:object="${recordForm}" method="post" class="record-form-grid polished-form">
+          <div class="form-field">
+            <label for="record-date">日付</label>
+            <input id="record-date" type="date" th:field="*{date}" />
+            <p class="field-error" th:if="${#fields.hasErrors('date')}" th:errors="*{date}">error</p>
+          </div>
+
+          <div class="form-field">
+            <label for="record-category">カテゴリ</label>
+            <select id="record-category" th:field="*{category}">
+              <option value="">選択してください</option>
+              <option th:each="category : ${categories}" th:value="${category}" th:text="${category}">英語</option>
+            </select>
+            <p class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">error</p>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="record-title">学習内容</label>
+            <input id="record-title" type="text" th:field="*{title}" placeholder="例：英文法 Unit 5 を復習" />
+            <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">error</p>
+          </div>
+
+          <div class="form-field">
+            <label for="record-minutes">学習時間（分）</label>
+            <input id="record-minutes" type="number" min="1" max="1440" th:field="*{minutes}" placeholder="45" />
+            <p class="field-error" th:if="${#fields.hasErrors('minutes')}" th:errors="*{minutes}">error</p>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="record-memo">ひとことメモ</label>
+            <textarea id="record-memo" th:field="*{memo}" placeholder="今日の気づきや手応えを1文で残しましょう"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('memo')}" th:errors="*{memo}">error</p>
+          </div>
+
+          <div class="record-form-actions">
+            <button type="submit" class="btn btn-primary wide record-submit">
+              <span data-course-content="cute" th:hidden="${theme == 'focus'}">記録を保存する</span>
+              <span data-course-content="calm" th:hidden="${theme != 'focus'}">静かに記録する</span>
+              <small data-course-content="cute" th:hidden="${theme == 'focus'}">マイページにすぐ反映されます</small>
+              <small data-course-content="calm" th:hidden="${theme != 'focus'}">自分のペースで続けるために保存します</small>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="dashboard-side">
+        <section class="section-card dashboard-section">
+          <div class="section-heading-inline compact-heading">
+            <div>
+              <p class="section-label">Recent Records</p>
+              <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">最近の自分の記録</h2>
+              <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">最近の振り返り</h2>
+            </div>
+            <a th:href="@{/mypage}" class="text-link">すべて見る</a>
+          </div>
+          <div class="empty-state compact has-visual" th:if="${#lists.isEmpty(recentRecords)}">
+            <div class="empty-state-visual">
+              <img th:src="@{/images/feature-record.png}" alt="" />
+            </div>
+            <div>
+              <h3>まだ記録がありません。</h3>
+              <p>最初の記録を投稿すると、ここに最近の学習ログが表示されます。短いメモでも、続けるほど振り返りやすくなります。</p>
+            </div>
+          </div>
+          <div class="dashboard-log-list" th:unless="${#lists.isEmpty(recentRecords)}">
+            <article class="dashboard-log-item" th:each="record : ${recentRecords}">
+              <div class="dashboard-log-main">
+                <div class="dashboard-log-meta">
+                  <span class="dashboard-log-date" th:text="${#temporals.format(record.date, 'yyyy.MM.dd')}">2026.04.15</span>
+                  <span class="record-tag" th:text="${record.category}">英語</span>
+                </div>
+                <h3 th:text="${record.title}">記録タイトル</h3>
+                <p class="record-note" th:text="${record.memo}">今日の気づきや手応え</p>
+              </div>
+              <span class="dashboard-log-time" th:text="|${record.minutes}分|">25分</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-card dashboard-section" th:if="${not #lists.isEmpty(categorySummaries)}">
+          <div class="section-heading-inline compact-heading">
+            <div>
+              <p class="section-label">Category Balance</p>
+              <h2>カテゴリ別の積み重ね</h2>
+            </div>
+          </div>
+          <div class="category-summary-list">
+            <article class="category-summary-item" th:each="categorySummary : ${categorySummaries}">
+              <div class="category-summary-head">
+                <strong th:text="${categorySummary.category()}">英語</strong>
+                <span th:text="|${categorySummary.minutes()}分|">120分</span>
+              </div>
+              <div class="category-meter" aria-hidden="true">
+                <span th:style="|width: ${categorySummary.percentage()}%;|"></span>
+              </div>
+              <p th:text="|${categorySummary.count()}件の記録|">3件の記録</p>
+            </article>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

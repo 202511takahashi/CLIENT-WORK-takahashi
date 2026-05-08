@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新規登録 | Growbit Garden</title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+  <script th:src="@{/theme.js}" defer></script>
+  <script th:src="@{/script.js}" defer></script>
+</head>
+<body class="auth-page signup-page theme-soft" th:class="|auth-page signup-page theme-${theme}|" th:data-server-course="${theme == 'focus' ? 'calm' : 'cute'}" th:data-server-theme="${theme == 'focus' ? 'calm' : 'cute'}">
+  <div class="auth-shell">
+    <a th:href="@{/}" class="auth-home-link">トップへ戻る</a>
+    <div class="auth-container signup-layout">
+      <div class="auth-visual signup-visual">
+        <a th:href="@{/}" class="auth-brand">
+          <img th:src="@{/images/logo-chick.png}" class="logo-icon" alt="" />
+          <span>Growbit Garden</span>
+        </a>
+        <div class="visual-circle signup-circle">
+          <img th:src="@{/images/hero-boy.png}" alt="Growbit Gardenのイラスト" />
+        </div>
+        <h2>はじめてでも安心</h2>
+        <p class="signup-lead">登録後すぐにダッシュボードから記録を投稿して、学びの積み重ねを始められます。</p>
+        <div class="signup-points">
+          <div class="signup-point">新規登録後すぐログイン状態になる</div>
+          <div class="signup-point">記録フォームから日々の学びを投稿できる</div>
+          <div class="signup-point">マイページで過去の記録を見返せる</div>
+        </div>
+      </div>
+      <div class="auth-form signup-form">
+        <h1>新規登録</h1>
+        <p class="signup-description">アカウントを作成して、あなた専用の学習記録スペースを始めましょう。</p>
+        <form th:action="@{/signup}" th:object="${signupForm}" method="post">
+        <section class="theme-selector" aria-labelledby="signup-theme-title">
+          <div class="theme-selector-head">
+            <p class="theme-kicker">コース</p>
+            <h2 id="signup-theme-title">学習スタイルを選択</h2>
+          </div>
+          <div class="theme-card-list" role="radiogroup" aria-label="コース">
+            <label class="theme-option">
+              <input class="theme-radio" type="radio" th:field="*{theme}" value="soft" data-course-option="cute" data-theme-option="cute" />
+              <span class="theme-card theme-card-soft">
+                <span class="theme-title">かわいいコース</span>
+                <span class="theme-description">楽しくやさしく続けたい方に</span>
+              </span>
+            </label>
+            <label class="theme-option">
+              <input class="theme-radio" type="radio" th:field="*{theme}" value="focus" data-course-option="calm" data-theme-option="calm" />
+              <span class="theme-card theme-card-focus">
+                <span class="theme-title">落ち着きコース</span>
+                <span class="theme-description">静かに集中して取り組みたい方に</span>
+              </span>
+            </label>
+          </div>
+        </section>
+          <label for="name">ユーザー名</label>
+          <input id="name" type="text" th:field="*{name}" placeholder="例：はなこ" />
+          <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">error</p>
+
+          <label for="email">メールアドレス</label>
+          <input id="email" type="email" th:field="*{email}" placeholder="example@mail.com" />
+          <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">error</p>
+
+          <label for="password">パスワード</label>
+          <input id="password" type="password" th:field="*{password}" placeholder="8文字以上で入力" />
+          <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">error</p>
+
+          <label for="password-confirm">パスワード（確認）</label>
+          <input id="password-confirm" type="password" th:field="*{passwordConfirm}" placeholder="もう一度入力" />
+          <p class="field-error" th:if="${#fields.hasErrors('passwordConfirm')}" th:errors="*{passwordConfirm}">error</p>
+
+          <button type="submit" class="btn btn-primary wide signup-submit">無料ではじめる</button>
+        </form>
+        <p class="signup-note">登録データは保存されるので、アプリを再起動してもそのまま使い続けられます。</p>
+        <p class="auth-link">すでにアカウントをお持ちの方</p>
+        <a th:href="@{/login}" class="register-btn login-text-link">ログインはこちら</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

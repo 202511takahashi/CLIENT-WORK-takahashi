@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>記録一覧 | Growbit Garden</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body class="app-page">
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="Growbit Garden トップページへ戻る">
+      <img src="images/logo-chick.png" class="logo-icon" alt="" />
+      <span class="logo-text">Growbit Garden</span>
+      <img src="images/logo-chick (2).png" class="logo-icon" alt="" />
+    </a>
+
+    <nav class="header-buttons">
+      <a href="dashboard.html" class="btn btn-outline">ダッシュボード</a>
+      <a href="index.html" class="btn btn-outline">トップ</a>
+      <a href="signup.html" class="btn btn-primary">新規登録</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section class="section-card records-hero">
+      <div class="records-hero-copy">
+        <p class="hero-badge">Records Archive</p>
+        <h1>これまでの学びを、やさしく一覧で見返せます。</h1>
+        <p>
+          毎日の記録が並ぶことで、続けてきた流れや得意なカテゴリ、
+          頑張れた週のペースまで自然に振り返れる設計にしています。
+        </p>
+      </div>
+
+      <div class="records-summary-grid">
+        <article class="records-summary-card">
+          <p class="records-summary-label">継続日数</p>
+          <strong>18日</strong>
+          <span>先週から +4日</span>
+        </article>
+        <article class="records-summary-card">
+          <p class="records-summary-label">総学習時間</p>
+          <strong>24.5時間</strong>
+          <span>平均 52分 / 日</span>
+        </article>
+        <article class="records-summary-card">
+          <p class="records-summary-label">今週の記録数</p>
+          <strong>6件</strong>
+          <span>平日5件 + 週末1件</span>
+        </article>
+        <article class="records-summary-card">
+          <p class="records-summary-label">最頻カテゴリ</p>
+          <strong>英語</strong>
+          <span>7件のログ</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="records-layout">
+      <aside class="section-card filter-panel">
+        <div class="section-heading-inline">
+          <div>
+            <p class="section-label">Filter UI</p>
+            <h2>絞り込み</h2>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-title">期間</p>
+          <div class="chip-list chip-list-buttons">
+            <button type="button" class="chip chip-button is-active">今週</button>
+            <button type="button" class="chip chip-button">今月</button>
+            <button type="button" class="chip chip-button">3か月</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-title">カテゴリ</p>
+          <div class="chip-list chip-list-buttons">
+            <button type="button" class="chip chip-button is-active">すべて</button>
+            <button type="button" class="chip chip-button">英語</button>
+            <button type="button" class="chip chip-button">資格勉強</button>
+            <button type="button" class="chip chip-button">読書</button>
+            <button type="button" class="chip chip-button">プログラミング</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-title">学習時間</p>
+          <div class="filter-select-list">
+            <button type="button" class="filter-select">15分以内</button>
+            <button type="button" class="filter-select">30〜60分</button>
+            <button type="button" class="filter-select">60分以上</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-title">学習カテゴリの例</p>
+          <ul class="category-example-list">
+            <li>英語学習</li>
+            <li>資格勉強</li>
+            <li>数学・受験対策</li>
+            <li>読書メモ</li>
+            <li>プログラミング</li>
+            <li>ふり返り</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="section-card records-list-section">
+        <div class="section-heading-inline">
+          <div>
+            <p class="section-label">Log List</p>
+            <h2>記録一覧</h2>
+          </div>
+          <span class="records-count">全12件</span>
+        </div>
+
+        <p class="records-lead">
+          実際の利用イメージが伝わるように、カテゴリや時間、気づきメモがわかる形で並べています。
+        </p>
+
+        <div class="records-list">
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.15</span>
+              <span class="record-tag">ふり返り</span>
+            </div>
+            <h3>1週間の学習ログ整理と次週の計画</h3>
+            <p>今週できたことを3つに絞って整理。来週は平日45分を基本にすると続けやすそう。</p>
+            <div class="record-card-footer">
+              <span class="record-time">25分</span>
+              <span class="record-note">達成感を保ったまま計画を軽くできた</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.14</span>
+              <span class="record-tag">資格勉強</span>
+            </div>
+            <h3>ITパスポート過去問 2024年春 午前問題</h3>
+            <p>30問を解いて、ミスした箇所だけをメモ化。復習範囲が明確になって効率が上がった。</p>
+            <div class="record-card-footer">
+              <span class="record-time">65分</span>
+              <span class="record-note">正答率が前回より8%アップ</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.13</span>
+              <span class="record-tag">プログラミング</span>
+            </div>
+            <h3>HTML/CSS 模写コーディング 1セクション</h3>
+            <p>カードUIの余白と影のつけ方を調整。完成後に見比べると、かなり雰囲気が近づいた。</p>
+            <div class="record-card-footer">
+              <span class="record-time">70分</span>
+              <span class="record-note">細部の調整で見栄えが大きく変わった</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.12</span>
+              <span class="record-tag">英語</span>
+            </div>
+            <h3>文法問題集 Unit 5 と復習クイズ</h3>
+            <p>時制の使い分けを重点的に復習。迷う問題はノートに例文を書いて整理した。</p>
+            <div class="record-card-footer">
+              <span class="record-time">45分</span>
+              <span class="record-note">苦手な時制が少しずつ見えてきた</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.11</span>
+              <span class="record-tag">読書</span>
+            </div>
+            <h3>教育書を20ページ読んで要点メモ</h3>
+            <p>印象に残った箇所を自分の言葉に置き換えて記録。あとで見返しやすい形にできた。</p>
+            <div class="record-card-footer">
+              <span class="record-time">40分</span>
+              <span class="record-note">短い要約でも理解の整理に効いた</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.10</span>
+              <span class="record-tag">数学</span>
+            </div>
+            <h3>一次関数の応用問題 8問</h3>
+            <p>解き直しまで含めて実施。つまずいた箇所の原因が、式の立て方にあると気づけた。</p>
+            <div class="record-card-footer">
+              <span class="record-time">50分</span>
+              <span class="record-note">1回の解き直しで理解がかなり進んだ</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.09</span>
+              <span class="record-tag">資格勉強</span>
+            </div>
+            <h3>ITパスポート 第4章の要点整理</h3>
+            <p>セキュリティ分野を中心にノートへ再整理。キーワード同士の関係がつかみやすくなった。</p>
+            <div class="record-card-footer">
+              <span class="record-time">55分</span>
+              <span class="record-note">図解すると一気に理解しやすくなった</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.08</span>
+              <span class="record-tag">英語</span>
+            </div>
+            <h3>英単語アプリ 3セット + シャドーイング</h3>
+            <p>単語だけでなく音読もセットで実施。耳と口を動かすと記憶に残りやすかった。</p>
+            <div class="record-card-footer">
+              <span class="record-time">35分</span>
+              <span class="record-note">昨日より発音のリズムが自然になった</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.07</span>
+              <span class="record-tag">読書</span>
+            </div>
+            <h3>ビジネス書 1章 + 気づき3つを書き出し</h3>
+            <p>ただ読むだけでなく、明日から試せそうな行動に落とし込んで記録した。</p>
+            <div class="record-card-footer">
+              <span class="record-time">30分</span>
+              <span class="record-note">行動レベルまで書くと実践しやすい</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.06</span>
+              <span class="record-tag">英語</span>
+            </div>
+            <h3>英文読解 2題と知らない表現の確認</h3>
+            <p>長文を2本読み、わからなかった表現を3つだけ辞書で確認。負荷を上げすぎず続けられた。</p>
+            <div class="record-card-footer">
+              <span class="record-time">42分</span>
+              <span class="record-note">調べる量を絞ると継続しやすい</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.05</span>
+              <span class="record-tag">プログラミング</span>
+            </div>
+            <h3>JavaScript 基礎の復習と小さなDOM操作</h3>
+            <p>ボタン押下で表示が切り替わるサンプルを実装。学習内容が形になると理解しやすい。</p>
+            <div class="record-card-footer">
+              <span class="record-time">60分</span>
+              <span class="record-note">小さく作ると定着が早い</span>
+            </div>
+          </article>
+
+          <article class="record-card">
+            <div class="record-card-meta">
+              <span class="record-date">2026.04.04</span>
+              <span class="record-tag">資格勉強</span>
+            </div>
+            <h3>用語カード見直しとミニテスト</h3>
+            <p>暗記カードで一巡したあと、ミニテストで曖昧な語句だけ確認。短い時間でも満足感があった。</p>
+            <div class="record-card-footer">
+              <span class="record-time">28分</span>
+              <span class="record-note">短時間でも復習として十分手応えあり</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="images/logo-chick.png" class="logo-icon" alt="" />
+      <span class="logo-text">Growbit Garden</span>
+      <img src="images/logo-chick (2).png" class="logo-icon" alt="" />
+    </div>
+
+    <div class="footer-menu">
+      <h3>メニュー</h3>
+      <div class="footer-links">
+        <a href="dashboard.html" class="btn btn-outline small">ダッシュボード</a>
+        <a href="faq.html" class="btn btn-outline small">FAQ</a>
+        <a href="contact.html" class="btn btn-outline small">問い合わせ</a>
+      </div>
+    </div>
+
+    <p class="copyright">© 2026 Growbit Garden</p>
+  </footer>
+</body>
+
+</html>

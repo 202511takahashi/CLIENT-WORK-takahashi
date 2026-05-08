@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>マイページ | Growbit Garden</title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+  <script th:src="@{/theme.js}" defer></script>
+  <script th:src="@{/script.js}" defer></script>
+</head>
+<body class="app-page theme-soft" th:class="|app-page theme-${theme}|" th:data-server-course="${theme == 'focus' ? 'calm' : 'cute'}" th:data-server-theme="${theme == 'focus' ? 'calm' : 'cute'}">
+  <header class="site-header app-header">
+    <a th:href="@{/}" class="logo">
+      <img th:src="@{/images/logo-chick.png}" class="logo-icon" alt="" />
+      <span class="logo-text">Growbit Garden</span>
+      <img th:src="@{/images/logo-chick (2).png}" class="logo-icon" alt="" />
+    </a>
+    <div th:replace="~{fragments/course-switcher :: courseSwitcher('header-course-switcher')}"></div>
+    <nav class="header-buttons app-nav">
+      <a th:href="@{/dashboard}" class="btn btn-outline">記録投稿</a>
+      <a th:href="@{/records}" class="btn btn-outline">記録一覧</a>
+      <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="btn btn-soft">ログアウト</button>
+      </form>
+    </nav>
+  </header>
+  <main class="app-main">
+    <div class="flash-message success record-complete-message" th:if="${successMessage}" th:text="${successMessage}">成功</div>
+    <div class="flash-message error" th:if="${errorMessage}" th:text="${errorMessage}">エラー</div>
+    <section class="section-card dashboard-hero app-hero">
+      <div class="dashboard-hero-copy">
+        <p class="hero-badge">My Page</p>
+        <h1 data-course-content="cute" th:hidden="${theme == 'focus'}"><span class="user-name-highlight" th:text="${loginUser.name}">はなこ</span>さんの集中ログを振り返れます。</h1>
+        <h1 data-course-content="calm" th:hidden="${theme != 'focus'}"><span class="user-name-highlight" th:text="${loginUser.name}">はなこ</span>さんの記録を、自分のペースで振り返れます。</h1>
+        <p>
+          登録メール: <strong th:text="${loginUser.email}">demo@growbit.local</strong><br />
+          これまでの学びを時系列で見返し、編集や削除もここから行えます。
+        </p>
+      </div>
+      <div class="dashboard-panel garden-panel">
+        <div class="dashboard-panel-visual" data-course-content="cute" th:hidden="${theme == 'focus'}">
+          <img th:src="@{/images/feature-continue.png}" alt="" />
+        </div>
+        <div class="focus-illustration mypage-calm-illustration" data-course-content="calm" th:hidden="${theme != 'focus'}">
+          <img th:src="@{/images/calm-study-corner.svg}" alt="植物、本、ノートが並ぶ落ち着いた学習デスクのイラスト" />
+        </div>
+        <p class="dashboard-panel-label">Personal Summary</p>
+        <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">学習量と継続状況を整理して確認できます。</h2>
+        <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">学習量と継続状況を静かに確認できます。</h2>
+        <div class="dashboard-focus-cards">
+          <article class="dashboard-focus-card">
+            <span>継続</span>
+            <strong th:text="|${summary.streakDays()}日|">3日</strong>
+          </article>
+          <article class="dashboard-focus-card">
+            <span>合計</span>
+            <strong th:text="|${summary.totalMinutes()}分|">160分</strong>
+          </article>
+          <article class="dashboard-focus-card">
+            <span>投稿</span>
+            <strong th:text="|${summary.totalCount()}件|">3件</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card dashboard-section theme-settings-panel">
+      <div class="section-heading-inline">
+        <div>
+          <p class="section-label">Theme Settings</p>
+          <h2>コース設定</h2>
+        </div>
+        <span class="records-count" data-course-current-label data-theme-current-label th:text="${theme == 'focus' ? '落ち着きコース' : 'かわいいコース'}">かわいいコース</span>
+      </div>
+      <form th:action="@{/mypage/theme}" method="post" class="theme-settings-form course-choice-form">
+        <div class="course-card-list" role="radiogroup" aria-label="表示テーマ">
+          <label class="theme-option course-option">
+            <input class="theme-radio" type="radio" name="theme" value="soft" data-course-option="cute" data-theme-option="cute" th:checked="${theme == 'soft'}" />
+            <span class="theme-card theme-card-soft course-card course-card-soft">
+              <span class="course-card-media">
+                <img th:src="@{/images/feature-continue.png}" alt="" />
+              </span>
+              <span class="course-card-body">
+                <span class="theme-title course-title">かわいい・楽しく続けるコース</span>
+                <span class="theme-description course-description">明るい色とやさしいイラストで、毎日の記録を楽しく続けたい方向けです。</span>
+                <span class="course-select-button">このコースを選ぶ</span>
+              </span>
+            </span>
+          </label>
+          <label class="theme-option course-option">
+            <input class="theme-radio" type="radio" name="theme" value="focus" data-course-option="calm" data-theme-option="calm" th:checked="${theme == 'focus'}" />
+            <span class="theme-card theme-card-focus course-card course-card-focus">
+              <span class="course-card-media">
+                <img th:src="@{/images/calm-study-corner.svg}" alt="" />
+              </span>
+              <span class="course-card-body">
+                <span class="theme-title course-title">落ち着いて集中するコース</span>
+                <span class="theme-description course-description">グリーン、ベージュ、アイボリーの画面で、静かに記録を続けたい方向けです。</span>
+                <span class="course-select-button">このコースを選ぶ</span>
+              </span>
+            </span>
+          </label>
+        </div>
+        <div class="theme-settings-actions">
+          <button type="submit" class="btn btn-primary">コースを保存</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section-card dashboard-section" th:if="${not #lists.isEmpty(categorySummaries)}">
+      <div class="section-heading-inline">
+        <div>
+          <p class="section-label">Learning Balance</p>
+          <h2>カテゴリ別の学習時間</h2>
+        </div>
+      </div>
+      <div class="category-summary-list category-summary-grid">
+        <article class="category-summary-item" th:each="categorySummary : ${categorySummaries}">
+          <div class="category-summary-head">
+            <strong th:text="${categorySummary.category()}">英語</strong>
+            <span th:text="|${categorySummary.minutes()}分|">120分</span>
+          </div>
+          <div class="category-meter" aria-hidden="true">
+            <span th:style="|width: ${categorySummary.percentage()}%;|"></span>
+          </div>
+          <p th:text="|${categorySummary.count()}件の記録|">3件の記録</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card records-list-section">
+      <div class="section-heading-inline">
+        <div>
+          <p class="section-label">My History</p>
+          <h2>過去の記録一覧</h2>
+        </div>
+        <span class="records-count" th:text="|${#lists.size(myRecords)}件|">8件</span>
+      </div>
+      <div class="empty-state has-visual" th:if="${#lists.isEmpty(myRecords)}">
+        <div class="empty-state-visual">
+          <img th:src="@{/images/feature-record.png}" alt="" />
+        </div>
+        <div>
+          <h3>まだ記録がありません。</h3>
+          <p>ダッシュボードから今日の学びを投稿すると、ここに自分だけの履歴が蓄積されます。</p>
+          <a th:href="@{/dashboard}" class="btn btn-primary">最初の記録を投稿する</a>
+        </div>
+      </div>
+      <div class="records-list" th:unless="${#lists.isEmpty(myRecords)}">
+        <article class="record-card app-record-card" th:each="record : ${myRecords}">
+          <div class="record-card-meta">
+            <span class="record-date" th:text="${#temporals.format(record.date, 'yyyy.MM.dd')}">2026.04.15</span>
+            <span class="record-tag" th:text="${record.category}">英語</span>
+          </div>
+          <h3 th:text="${record.title}">記録タイトル</h3>
+          <p class="record-note" th:text="${record.memo}">メモ</p>
+          <div class="record-card-footer">
+            <span class="record-time" th:text="|${record.minutes}分|">45分</span>
+            <div class="record-actions">
+              <a th:href="@{/records/{id}/edit(id=${record.id})}" class="btn btn-outline">編集</a>
+              <form th:action="@{/records/{id}/delete(id=${record.id})}" method="post">
+                <button type="submit" class="btn btn-soft danger-action" onclick="return confirm('この記録を削除しますか？');">削除</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

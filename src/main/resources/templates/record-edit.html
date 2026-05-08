@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>記録編集 | Growbit Garden</title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+  <script th:src="@{/theme.js}" defer></script>
+  <script th:src="@{/script.js}" defer></script>
+</head>
+<body class="app-page theme-soft" th:class="|app-page theme-${theme}|" th:data-server-course="${theme == 'focus' ? 'calm' : 'cute'}" th:data-server-theme="${theme == 'focus' ? 'calm' : 'cute'}">
+  <header class="site-header app-header">
+    <a th:href="@{/}" class="logo">
+      <img th:src="@{/images/logo-chick.png}" class="logo-icon" alt="" />
+      <span class="logo-text">Growbit Garden</span>
+      <img th:src="@{/images/logo-chick (2).png}" class="logo-icon" alt="" />
+    </a>
+    <div th:replace="~{fragments/course-switcher :: courseSwitcher('header-course-switcher')}"></div>
+    <nav class="header-buttons app-nav">
+      <a th:href="@{/dashboard}" class="btn btn-outline">記録投稿</a>
+      <a th:href="@{/mypage}" class="btn btn-outline">マイページ</a>
+      <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="btn btn-soft">ログアウト</button>
+      </form>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section class="section-card dashboard-section">
+      <div class="section-heading-inline">
+        <div>
+          <p class="section-label">Edit Record</p>
+          <h1 th:text="${pageTitle}">学習記録を編集</h1>
+        </div>
+        <a th:href="@{/mypage}" class="btn btn-outline">戻る</a>
+      </div>
+
+      <form th:action="@{/records/{id}/edit(id=${editingRecordId})}" th:object="${recordForm}" method="post" class="record-form-grid">
+        <label for="record-date">日付</label>
+        <input id="record-date" type="date" th:field="*{date}" />
+        <p class="field-error" th:if="${#fields.hasErrors('date')}" th:errors="*{date}">error</p>
+
+        <label for="record-category">カテゴリ</label>
+        <select id="record-category" th:field="*{category}">
+          <option value="">選択してください</option>
+          <option th:each="category : ${categories}" th:value="${category}" th:text="${category}">英語</option>
+        </select>
+        <p class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}">error</p>
+
+        <label for="record-title">学習内容</label>
+        <input id="record-title" type="text" th:field="*{title}" placeholder="例：英文法 Unit 5 を復習" />
+        <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">error</p>
+
+        <label for="record-minutes">学習時間（分）</label>
+        <input id="record-minutes" type="number" min="1" max="1440" th:field="*{minutes}" placeholder="45" />
+        <p class="field-error" th:if="${#fields.hasErrors('minutes')}" th:errors="*{minutes}">error</p>
+
+        <label for="record-memo">ひとことメモ</label>
+        <textarea id="record-memo" th:field="*{memo}" placeholder="今日の気づきや手応えを1文で残しましょう"></textarea>
+        <p class="field-error" th:if="${#fields.hasErrors('memo')}" th:errors="*{memo}">error</p>
+
+        <button type="submit" class="btn btn-primary" th:text="${submitLabel}">更新する</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

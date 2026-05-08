@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新規登録 | Growbit Garden</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body class="auth-page signup-page">
+  <div class="auth-shell">
+    <a href="index.html" class="auth-home-link">トップへ戻る</a>
+
+    <div class="auth-container signup-layout">
+      <div class="auth-visual signup-visual">
+        <a href="index.html" class="auth-brand" aria-label="Growbit Garden トップページへ戻る">
+          <img src="images/logo-chick.png" class="logo-icon" alt="" />
+          <span>Growbit Garden</span>
+        </a>
+
+        <div class="visual-circle signup-circle">
+          <img src="images/hero-boy.png" alt="Growbit Gardenのイラスト" />
+        </div>
+
+        <h2>はじめてでも安心</h2>
+        <p class="signup-lead">
+          Growbit Gardenは、毎日の学びや習慣を
+          やさしく記録して続けられるサービスです。
+        </p>
+
+        <div class="signup-points">
+          <div class="signup-point">毎日の記録をかんたんに残せる</div>
+          <div class="signup-point">成長が見えて続けやすい</div>
+          <div class="signup-point">あとからいつでも見返せる</div>
+        </div>
+      </div>
+
+      <div class="auth-form signup-form">
+        <h1>新規登録</h1>
+        <p class="signup-description">
+          まずはアカウントを作成して、
+          あなたの学びの記録をはじめましょう。
+        </p>
+        <section class="theme-selector" aria-labelledby="signup-theme-title">
+          <div class="theme-selector-head">
+            <p class="theme-kicker">UIテーマ</p>
+            <h2 id="signup-theme-title">学習スタイルを選択</h2>
+          </div>
+          <div class="theme-card-list" role="radiogroup" aria-label="UIテーマ">
+            <label class="theme-option">
+              <input class="theme-radio" type="radio" name="signup-theme" value="soft" checked />
+              <span class="theme-card theme-card-soft">
+                <span class="theme-title"><span aria-hidden="true">🌱</span> Soft Garden</span>
+                <span class="theme-description">やさしく続けたい方に</span>
+              </span>
+            </label>
+            <label class="theme-option">
+              <input class="theme-radio" type="radio" name="signup-theme" value="focus" />
+              <span class="theme-card theme-card-focus">
+                <span class="theme-title"><span aria-hidden="true">🌿</span> Focus Garden</span>
+                <span class="theme-description">集中して取り組みたい方に</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <form class="auth-redirect-form" action="dashboard.html" method="get" data-redirect="dashboard.html">
+          <label for="name">ユーザー名</label>
+          <input id="name" name="name" type="text" placeholder="例：はなこ" required />
+
+          <label for="email">メールアドレス</label>
+          <input id="email" name="email" type="email" placeholder="example@mail.com" required />
+
+          <label for="password">パスワード</label>
+          <input id="password" name="password" type="password" placeholder="8文字以上で入力" required />
+
+          <label for="password-confirm">パスワード（確認）</label>
+          <input id="password-confirm" name="password_confirm" type="password" placeholder="もう一度入力" required />
+
+          <label class="consent-row">
+            <input type="checkbox" required />
+            <span>利用規約とプライバシーポリシーに同意します</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary wide signup-submit">
+            無料ではじめる
+          </button>
+        </form>
+
+        <p class="signup-note">
+          登録後すぐに使い始められます。難しい設定はありません。
+        </p>
+
+        <p class="auth-link">
+          すでにアカウントをお持ちの方
+        </p>
+        <a href="login.html" class="register-btn login-text-link">ログインはこちら</a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

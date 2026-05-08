@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ログイン | Growbit Garden</title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+  <script th:src="@{/theme.js}" defer></script>
+  <script th:src="@{/script.js}" defer></script>
+</head>
+<body class="auth-page login-page theme-soft" th:class="|auth-page login-page theme-${theme}|" th:data-server-course="${theme == 'focus' ? 'calm' : 'cute'}" th:data-server-theme="${theme == 'focus' ? 'calm' : 'cute'}">
+  <div class="auth-shell">
+    <a th:href="@{/}" class="auth-home-link">トップへ戻る</a>
+    <div class="auth-container login-layout">
+      <div class="auth-visual login-visual">
+        <a th:href="@{/}" class="auth-brand">
+          <img th:src="@{/images/logo-chick.png}" class="logo-icon" alt="" />
+          <span>Growbit Garden</span>
+        </a>
+        <div class="visual-circle">
+          <img th:src="@{/images/hero-boy.png}" alt="イラスト" />
+        </div>
+        <h2>おかえりなさい</h2>
+        <p>これまでの記録を見返して、今日の学びをまた育てていきましょう。</p>
+      </div>
+      <div class="auth-form">
+        <h1>ログイン</h1>
+        <p class="auth-description">登録済みのメールアドレスとパスワードでログインできます。</p>
+        <form id="login-form" th:action="@{/login}" th:object="${loginForm}" method="post">
+        <section class="theme-selector" aria-labelledby="login-theme-title">
+          <div class="theme-selector-head">
+            <p class="theme-kicker">コース</p>
+            <h2 id="login-theme-title">学習スタイルを選択</h2>
+          </div>
+          <div class="theme-card-list" role="radiogroup" aria-label="コース">
+            <label class="theme-option">
+              <input class="theme-radio" type="radio" th:field="*{theme}" value="soft" data-course-option="cute" data-theme-option="cute" />
+              <span class="theme-card theme-card-soft">
+                <span class="theme-title">かわいいコース</span>
+                <span class="theme-description">楽しくやさしく続けたい方に</span>
+              </span>
+            </label>
+            <label class="theme-option">
+              <input class="theme-radio" type="radio" th:field="*{theme}" value="focus" data-course-option="calm" data-theme-option="calm" />
+              <span class="theme-card theme-card-focus">
+                <span class="theme-title">落ち着きコース</span>
+                <span class="theme-description">静かに集中して取り組みたい方に</span>
+              </span>
+            </label>
+          </div>
+        </section>
+        <div class="flash-message error" th:if="${errorMessage}" th:text="${errorMessage}">エラー</div>
+          <div class="flash-message error" th:if="${#fields.hasGlobalErrors()}" th:each="error : ${#fields.globalErrors()}" th:text="${error}">エラー</div>
+          <label for="login-email">メールアドレス</label>
+          <input id="login-email" type="email" th:field="*{email}" placeholder="example@mail.com" />
+          <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">error</p>
+
+          <label for="login-password">パスワード</label>
+          <input id="login-password" type="password" th:field="*{password}" placeholder="8文字以上" />
+          <p class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">error</p>
+
+          <button type="submit" class="btn btn-primary wide">ログイン</button>
+        </form>
+        <div class="demo-helper">
+          <p>デモログイン: demo@growbit.local / password123</p>
+          <button type="button" class="text-button" data-demo-email="demo@growbit.local" data-demo-password="password123">デモ情報を入力する</button>
+        </div>
+        <p class="auth-link">アカウントをお持ちでない方</p>
+        <a th:href="@{/signup}" class="register-btn">新規登録する</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ | Growbit Garden</title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+  <script th:src="@{/theme.js}" defer></script>
+  <script th:src="@{/script.js}" defer></script>
+</head>
+
+<body class="faq-page">
+  <header class="site-header faq-header">
+    <a th:href="@{/}" class="logo">
+      <img th:src="@{/images/logo-chick.png}" class="logo-icon" alt="Growbit Gardenのロゴ" />
+      <span class="logo-text">Growbit Garden</span>
+      <img th:src="@{/images/logo-chick (2).png}" class="logo-icon" alt="" />
+    </a>
+
+    <nav class="header-buttons">
+      <a th:href="@{/records}" class="btn btn-outline">記録一覧</a>
+      <a th:href="@{/contact}" class="btn btn-outline">問い合わせ</a>
+      <a th:href="@{/}" class="btn btn-primary">トップへ戻る</a>
+    </nav>
+  </header>
+
+  <main class="faq-main">
+    <section class="section-card faq-hero">
+      <div class="faq-hero-copy">
+        <p class="faq-label">Support</p>
+        <h1>よくある質問</h1>
+        <p class="faq-lead">
+          Growbit Gardenを気持ちよく使い始められるよう、
+          よくいただく質問をまとめました。はじめての方も安心してご覧ください。
+        </p>
+      </div>
+
+      <div class="faq-hero-visual">
+        <div class="faq-hero-circle">
+          <img th:src="@{/images/hero-boy.png}" alt="Growbit Gardenの案内イラスト" />
+        </div>
+        <div class="faq-mini-card">
+          <img th:src="@{/images/feature-growth.png}" alt="成長が見えるイメージ" />
+          <p class="faq-mini-text">小さな積み重ねを、やさしく見える化します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-list-section">
+      <h2>よくあるご質問一覧</h2>
+
+      <div class="faq-grid">
+        <article class="faq-card">
+          <p class="faq-question">Q. Growbit Gardenはどんなサービスですか？</p>
+          <p class="faq-answer">
+            毎日の勉強や習慣を記録しながら、続けた分だけ成長を実感しやすくするサービスです。
+            学びのペースを無理なく整えたい方に向いています。
+          </p>
+        </article>
+
+        <article class="faq-card">
+          <p class="faq-question">Q. 利用を始めるのに料金はかかりますか？</p>
+          <p class="faq-answer">
+            無料で新規登録できます。登録後はダッシュボードからすぐに学習記録を投稿できます。
+          </p>
+        </article>
+
+        <article class="faq-card">
+          <p class="faq-question">Q. どんな記録を残せますか？</p>
+          <p class="faq-answer">
+            学習した日付、カテゴリ、取り組んだ内容、学習時間、ひとことメモを残せます。
+            英語、資格勉強、読書、プログラミングなど複数のテーマをまとめて管理できます。
+          </p>
+        </article>
+
+        <article class="faq-card">
+          <p class="faq-question">Q. 自分の記録だけを見返せますか？</p>
+          <p class="faq-answer">
+            はい。ログイン後のマイページでは、自分が投稿した記録だけを一覧で確認できます。
+            必要に応じて編集や削除もできます。
+          </p>
+        </article>
+
+        <article class="faq-card">
+          <p class="faq-question">Q. スマートフォンからでも使いやすいですか？</p>
+          <p class="faq-answer">
+            スマートフォンでも見やすいように、ボタンやカードの余白を確保し、
+            画面幅に合わせてレイアウトが整うデザインにしています。
+          </p>
+        </article>
+
+        <article class="faq-card">
+          <p class="faq-question">Q. ログインできないときはどうすればよいですか？</p>
+          <p class="faq-answer">
+            メールアドレスやパスワードの入力内容を確認してください。
+            動作確認だけしたい場合は、ログイン画面のデモアカウントも利用できます。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card faq-contact">
+      <div class="faq-contact-copy">
+        <h2>解決しない場合はお問い合わせください</h2>
+        <p>
+          ご不明点が残る場合は、お気軽にお問い合わせください。
+          内容を確認のうえ、順番にご案内します。
+        </p>
+        <div class="faq-contact-actions">
+          <a th:href="@{/contact}" class="btn btn-primary">お問い合わせ</a>
+          <a th:href="@{/}" class="btn btn-outline">トップページへ</a>
+        </div>
+      </div>
+
+      <div class="faq-contact-visual">
+        <img th:src="@{/images/recommend-right.png}" alt="植物のイラスト" />
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

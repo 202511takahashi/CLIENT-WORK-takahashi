@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+  <title id="title">Calm study corner</title>
+  <desc id="desc">A quiet desk with an open notebook, books, a small plant, and muted green accents.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fbfaf4"/>
+      <stop offset="0.55" stop-color="#eef3eb"/>
+      <stop offset="1" stop-color="#e5dcc9"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#8fa58f"/>
+      <stop offset="1" stop-color="#486f57"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fffef9"/>
+      <stop offset="1" stop-color="#f2eee1"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="420" rx="34" fill="url(#bg)"/>
+  <path d="M54 70c54-37 116-45 167-22 22 10 42 27 61 48 31 35 73 54 120 50 50-4 88-30 131-17 40 12 73 51 88 102 18 63-3 119-47 149H103c-54-24-79-73-74-130 5-72 4-137 25-180z" fill="#ffffff" opacity=".36"/>
+  <g opacity=".28" stroke="#c7d2c5" stroke-width="2">
+    <path d="M92 120h160M92 158h128M92 196h180M92 234h146"/>
+    <path d="M520 78h88M500 112h122M536 146h76"/>
+  </g>
+  <g transform="translate(98 278)">
+    <rect x="0" y="0" width="530" height="34" rx="17" fill="#b9aa8d"/>
+    <rect x="28" y="28" width="16" height="64" rx="8" fill="#8c7d64"/>
+    <rect x="486" y="28" width="16" height="64" rx="8" fill="#8c7d64"/>
+  </g>
+  <g transform="translate(214 132)">
+    <path d="M35 26h166c23 0 42 19 42 42v92H73c-21 0-38-17-38-38V26z" fill="#d8cdb7"/>
+    <path d="M0 42h159c22 0 40 18 40 40v108H40c-22 0-40-18-40-40V42z" fill="url(#paper)" stroke="#c5baa6" stroke-width="3"/>
+    <path d="M199 82c0-22 18-40 40-40h143v109c0 21-17 39-39 39H199V82z" fill="url(#paper)" stroke="#c5baa6" stroke-width="3"/>
+    <path d="M199 78v112" stroke="#b8ad99" stroke-width="3"/>
+    <g stroke="#c6cfc2" stroke-width="3" stroke-linecap="round">
+      <path d="M35 85h116M35 116h132M35 147h95"/>
+      <path d="M239 84h108M239 116h87M239 148h119"/>
+    </g>
+  </g>
+  <g transform="translate(88 186)">
+    <rect x="0" y="58" width="114" height="20" rx="10" fill="#486f57"/>
+    <rect x="12" y="34" width="112" height="22" rx="11" fill="#d6c9ad"/>
+    <rect x="4" y="10" width="98" height="22" rx="11" fill="#6f8a71"/>
+  </g>
+  <g transform="translate(522 142)">
+    <path d="M48 96h58l-10 58H58L48 96z" fill="#c9bfa9"/>
+    <path d="M64 103h26l-4 42H68l-4-42z" fill="#f4efe3"/>
+    <path d="M75 96c-5-44 2-76 20-96 14 31 11 65-6 96H75z" fill="url(#sage)"/>
+    <path d="M78 98c-29-19-45-45-49-77 34 8 55 31 65 73l-16 4z" fill="#769178"/>
+    <path d="M88 97c26-24 55-33 86-27-19 29-47 43-84 43l-2-16z" fill="#5f7e66"/>
+    <path d="M78 98c-18-26-23-54-13-84 26 19 36 47 28 82l-15 2z" fill="#9aa98e"/>
+  </g>
+  <g transform="translate(116 86)">
+    <path d="M48 0c14 28 10 60-10 94C19 61 18 29 48 0z" fill="#6f8a71" opacity=".9"/>
+    <path d="M51 47c23-22 52-31 86-26-20 30-49 44-88 42l2-16z" fill="#8fa58f" opacity=".8"/>
+    <path d="M46 52C20 43 4 23 0-8c31 5 51 23 60 54l-14 6z" fill="#a9b79b" opacity=".75"/>
+  </g>
+  <g transform="translate(430 70)" stroke="#486f57" stroke-width="8" stroke-linecap="round" fill="none" opacity=".72">
+    <path d="M0 152V48c0-22 17-40 39-40h56"/>
+    <path d="M95 8c34 0 62 28 62 62v84"/>
+  </g>
+  <circle cx="586" cy="154" r="42" fill="#fff6d8" opacity=".7"/>
+  <path d="M432 223h206" stroke="#486f57" stroke-width="12" stroke-linecap="round" opacity=".65"/>
+</svg>

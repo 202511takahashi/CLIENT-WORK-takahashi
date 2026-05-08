@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>記録一覧 | Growbit Garden</title>
+  <link rel="stylesheet" th:href="@{/style.css}" />
+  <script th:src="@{/theme.js}" defer></script>
+  <script th:src="@{/script.js}" defer></script>
+</head>
+<body class="app-page theme-soft" th:class="|app-page theme-${theme}|" th:data-server-course="${theme == 'focus' ? 'calm' : 'cute'}" th:data-server-theme="${theme == 'focus' ? 'calm' : 'cute'}">
+  <header class="site-header app-header">
+    <a th:href="@{/}" class="logo">
+      <img th:src="@{/images/logo-chick.png}" class="logo-icon" alt="" />
+      <span class="logo-text">Growbit Garden</span>
+      <img th:src="@{/images/logo-chick (2).png}" class="logo-icon" alt="" />
+    </a>
+    <div th:if="${isLoggedIn}" th:replace="~{fragments/course-switcher :: courseSwitcher('header-course-switcher')}"></div>
+    <nav class="header-buttons app-nav">
+      <a th:href="@{/dashboard}" class="btn btn-outline" th:if="${isLoggedIn}">記録投稿</a>
+      <a th:href="@{/mypage}" class="btn btn-outline" th:if="${isLoggedIn}">マイページ</a>
+      <a th:href="@{/login}" class="btn btn-outline" th:unless="${isLoggedIn}">ログイン</a>
+    </nav>
+  </header>
+  <main class="app-main">
+    <section class="section-card records-hero app-hero">
+      <div class="records-hero-copy">
+        <p class="hero-badge">Records Archive</p>
+        <h1 data-course-content="cute" th:hidden="${theme == 'focus'}">学習記録を、一覧で見返せます。</h1>
+        <h1 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返りを、静かに見返せます。</h1>
+        <p data-course-content="cute" th:hidden="${theme == 'focus'}">投稿された記録を新しい順に確認できます。カテゴリやキーワードで絞り込めるので、学習傾向を落ち着いて把握できます。</p>
+        <p data-course-content="calm" th:hidden="${theme != 'focus'}">投稿された記録を整理して眺めながら、続けてきた流れや次に戻る場所を自分のペースで確認できます。</p>
+      </div>
+      <div class="records-summary-grid">
+        <article class="records-summary-card">
+          <p class="records-summary-label">継続日数</p>
+          <strong th:text="|${summary.streakDays()}日|">18日</strong>
+          <span>記録がある日数</span>
+        </article>
+        <article class="records-summary-card">
+          <p class="records-summary-label">総学習時間</p>
+          <strong th:text="|${summary.totalMinutes()}分|">245分</strong>
+          <span>投稿された時間の合計</span>
+        </article>
+        <article class="records-summary-card">
+          <p class="records-summary-label">今週の記録数</p>
+          <strong th:text="|${summary.thisWeekCount()}件|">6件</strong>
+          <span>直近7日間の件数</span>
+        </article>
+        <article class="records-summary-card">
+          <p class="records-summary-label">総投稿数</p>
+          <strong th:text="|${totalRecordsCount}件|">12件</strong>
+          <span>アプリ全体の投稿数</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="records-layout">
+      <aside class="section-card filter-panel">
+        <div class="section-heading-inline">
+          <div>
+            <p class="section-label">Search</p>
+            <h2>記録を探す</h2>
+          </div>
+        </div>
+
+        <form th:action="@{/records}" method="get" class="record-search-form">
+          <label for="keyword">キーワード</label>
+          <input id="keyword" type="search" name="keyword" th:value="${keyword}" placeholder="学習内容・メモ・ユーザー名" />
+
+          <label for="category">カテゴリ</label>
+          <select id="category" name="category">
+            <option value="" th:selected="${selectedCategory == ''}">すべて</option>
+            <option th:each="category : ${categories}" th:value="${category}" th:text="${category}" th:selected="${category == selectedCategory}">英語</option>
+          </select>
+
+          <label for="sort">並び順</label>
+          <select id="sort" name="sort">
+            <option value="recent" th:selected="${selectedSort == 'recent'}">新しい順</option>
+            <option value="oldest" th:selected="${selectedSort == 'oldest'}">古い順</option>
+            <option value="minutes" th:selected="${selectedSort == 'minutes'}">学習時間が長い順</option>
+          </select>
+
+          <div class="search-actions">
+            <button type="submit" class="btn btn-primary">
+              <span data-course-content="cute" th:hidden="${theme == 'focus'}">検索する</span>
+              <span data-course-content="calm" th:hidden="${theme != 'focus'}">静かに探す</span>
+            </button>
+            <a th:href="@{/records}" class="btn btn-outline">リセット</a>
+          </div>
+        </form>
+
+        <div class="filter-group" th:if="${not #lists.isEmpty(categorySummaries)}">
+          <p class="filter-title">カテゴリ別の学習時間</p>
+          <div class="category-summary-list">
+            <article class="category-summary-item" th:each="categorySummary : ${categorySummaries}">
+              <div class="category-summary-head">
+                <strong th:text="${categorySummary.category()}">英語</strong>
+                <span th:text="|${categorySummary.minutes()}分|">120分</span>
+              </div>
+              <div class="category-meter" aria-hidden="true">
+                <span th:style="|width: ${categorySummary.percentage()}%;|"></span>
+              </div>
+              <p th:text="|${categorySummary.count()}件の記録|">3件の記録</p>
+            </article>
+          </div>
+        </div>
+      </aside>
+
+      <section class="section-card records-list-section">
+        <div class="section-heading-inline">
+          <div>
+            <p class="section-label">Log List</p>
+            <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">記録一覧</h2>
+            <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返り</h2>
+          </div>
+          <span class="records-count" th:text="|表示${#lists.size(records)}件 / 全${totalRecordsCount}件|">表示8件 / 全12件</span>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(records)}">
+          <h3>条件に合う記録が見つかりませんでした。</h3>
+          <p>キーワードやカテゴリを変えて検索してみてください。ログイン中なら、新しい記録を投稿できます。</p>
+          <div class="search-actions">
+            <a th:href="@{/records}" class="btn btn-outline">すべての記録を見る</a>
+            <a th:href="@{/dashboard}" class="btn btn-primary" th:if="${isLoggedIn}">記録を投稿する</a>
+            <a th:href="@{/login}" class="btn btn-primary" th:unless="${isLoggedIn}">ログインする</a>
+          </div>
+        </div>
+
+        <div class="records-list" th:unless="${#lists.isEmpty(records)}">
+          <article class="record-card app-record-card" th:each="record : ${records}">
+            <div class="record-card-meta">
+              <span class="record-date" th:text="${#temporals.format(record.date, 'yyyy.MM.dd')}">2026.04.15</span>
+              <span class="record-tag" th:text="${record.category}">英語</span>
+              <span class="record-tag muted-tag" th:text="${record.userName}">はなこ</span>
+            </div>
+            <h3 th:text="${record.title}">1週間の学習ログ整理</h3>
+            <p th:text="${record.memo}">今週できたことを3つに絞って整理。</p>
+            <div class="record-card-footer">
+              <span class="record-time" th:text="|${record.minutes}分|">25分</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
