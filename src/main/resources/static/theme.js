@@ -6,8 +6,8 @@ const GROWBIT_THEMES = {
     id: "cute",
     legacyValue: "soft",
     bodyClass: "theme-soft",
-    label: "かわいいコース",
-    shortLabel: "かわいい",
+    label: "Bloom コース",
+    shortLabel: "Bloom",
     colors: {
       background:
         "radial-gradient(circle at top left, rgba(233, 249, 239, 0.95), transparent 34%), radial-gradient(circle at top right, rgba(217, 244, 244, 0.9), transparent 28%), linear-gradient(180deg, #c9f3f3 0%, #e8f7ea 52%, #f5fcf6 100%)",
@@ -34,8 +34,8 @@ const GROWBIT_THEMES = {
     id: "calm",
     legacyValue: "focus",
     bodyClass: "theme-focus",
-    label: "落ち着きコース",
-    shortLabel: "落ち着き",
+    label: "Grove コース",
+    shortLabel: "Grove",
     colors: {
       background:
         "linear-gradient(135deg, rgba(210, 225, 207, 0.48) 0%, transparent 38%), linear-gradient(225deg, rgba(232, 222, 200, 0.52) 0%, transparent 34%), linear-gradient(180deg, #f3f1e7 0%, #e9efe7 48%, #fbfaf4 100%)",

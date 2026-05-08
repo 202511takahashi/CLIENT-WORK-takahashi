@@ -1,7 +1,9 @@
 package com.example.demo.controller;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -27,6 +29,18 @@ import jakarta.servlet.http.HttpSession;
 public class PageController {
 
     private static final String THEME_SESSION_KEY = "theme";
+    private static final DateTimeFormatter DASHBOARD_DATE_FORMATTER =
+            DateTimeFormatter.ofPattern("M月d日（E）", Locale.JAPANESE);
+    private static final List<String> BLOOM_MESSAGES = List.of(
+            "小さな一歩も、書き残すとちゃんと芽になります。",
+            "今日できたことをひとつ置くだけで、学びは育ちます。",
+            "短い記録でも大丈夫。続ける力はそこから咲きます。",
+            "まずは1行。今日の学びをBloomに増やしましょう。");
+    private static final List<String> GROVE_MESSAGES = List.of(
+            "深くなくても大丈夫。静かに残すことが次の集中につながります。",
+            "今日の手触りを短く整えて、明日の自分へ渡しましょう。",
+            "無理に広げず、今できたことをGroveに置いていきましょう。",
+            "集中の跡を少し残すだけで、戻る場所が見つかります。");
 
     private final UserService userService;
     private final RecordService recordService;
@@ -162,11 +176,17 @@ public class PageController {
 
     public void prepareDashboard(Model model, User user, RecordForm recordForm, BindingResult bindingResult, String theme) {
         List<StudyRecord> myRecords = recordService.findByUser(user.getId());
+        LocalDate today = LocalDate.now();
+        int messageIndex = Math.floorMod(today.getDayOfYear() - 1, BLOOM_MESSAGES.size());
         model.addAttribute("recordForm", recordForm);
         model.addAttribute("recentRecords", myRecords.stream().limit(5).toList());
         model.addAttribute("summary", recordService.summarize(myRecords));
         model.addAttribute("categorySummaries", recordService.summarizeByCategory(myRecords));
         model.addAttribute("formHasErrors", bindingResult != null && bindingResult.hasErrors());
+        model.addAttribute("today", today);
+        model.addAttribute("todayLabel", today.format(DASHBOARD_DATE_FORMATTER));
+        model.addAttribute("bloomTodayMessage", BLOOM_MESSAGES.get(messageIndex));
+        model.addAttribute("groveTodayMessage", GROVE_MESSAGES.get(messageIndex));
         addCommonModel(model, user.getId(), theme);
     }
 

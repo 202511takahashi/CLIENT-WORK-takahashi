@@ -18,8 +18,8 @@
     <div th:replace="~{fragments/course-switcher :: courseSwitcher('header-course-switcher')}"></div>
     <nav class="header-buttons app-nav">
       <a href="#new-record" class="btn btn-primary">
-        <span data-course-content="cute" th:hidden="${theme == 'focus'}">記録を書く</span>
-        <span data-course-content="calm" th:hidden="${theme != 'focus'}">静かに記録する</span>
+        <span data-course-content="cute" th:hidden="${theme == 'focus'}">Bloomに記録</span>
+        <span data-course-content="calm" th:hidden="${theme != 'focus'}">Groveに記録</span>
       </a>
       <a th:href="@{/records}" class="btn btn-outline">記録一覧</a>
       <a th:href="@{/mypage}" class="btn btn-outline">マイページ</a>
@@ -33,20 +33,26 @@
     <section class="section-card dashboard-hero app-hero home-hero">
       <div class="dashboard-hero-copy">
         <div class="home-hero-topline">
-          <p class="hero-badge">Home</p>
-          <span class="home-course-pill" data-course-current-label data-theme-current-label th:text="${theme == 'focus' ? '落ち着きコース' : 'かわいいコース'}">かわいいコース</span>
+          <p class="hero-badge">Today</p>
+          <time class="home-date-pill" th:datetime="${today}" th:text="${todayLabel}">5月8日（金）</time>
+          <span class="home-course-pill" data-course-current-label data-theme-current-label th:text="${theme == 'focus' ? 'Grove コース' : 'Bloom コース'}">Bloom コース</span>
         </div>
-        <h1 data-course-content="cute" th:hidden="${theme == 'focus'}"><span class="user-name-highlight" th:text="${loginUser.name}">はなこ</span>さん、<br class="home-mobile-break" />今日の学びを楽しく<br class="home-mobile-break" />育てましょう。</h1>
-        <h1 data-course-content="calm" th:hidden="${theme != 'focus'}"><span class="user-name-highlight" th:text="${loginUser.name}">はなこ</span>さん、<br class="home-mobile-break" />今日も少しずつ<br class="home-mobile-break" />整えていきましょう。</h1>
-        <p data-course-content="cute" th:hidden="${theme == 'focus'}">日付、カテゴリ、学習内容、時間、ひとことメモを登録すると、あなたの小さな成長がガーデンに少しずつ増えていきます。</p>
-        <p data-course-content="calm" th:hidden="${theme != 'focus'}">日付、カテゴリ、学習内容、時間、ひとことメモを静かに整えることで、集中の流れと習慣化の歩みを落ち着いて見返せます。</p>
+        <h1 data-course-content="cute" th:hidden="${theme == 'focus'}"><span class="user-name-highlight" th:text="${loginUser.name}">はなこ</span>さん、<br class="home-mobile-break" />今日の学びを<br class="home-mobile-break" />Bloomに育てましょう。</h1>
+        <h1 data-course-content="calm" th:hidden="${theme != 'focus'}"><span class="user-name-highlight" th:text="${loginUser.name}">はなこ</span>さん、<br class="home-mobile-break" />今日もGroveで<br class="home-mobile-break" />静かに整えましょう。</h1>
+        <p data-course-content="cute" th:hidden="${theme == 'focus'}">学習内容と時間を残すだけで、今日の小さな成長がガーデンに増えていきます。</p>
+        <p data-course-content="calm" th:hidden="${theme != 'focus'}">今日の集中と振り返りを短く整えて、自分のペースで見返せる記録にします。</p>
+        <div class="home-message-card" aria-label="今日の一言">
+          <span class="home-message-label">今日の一言</span>
+          <p data-course-content="cute" th:hidden="${theme == 'focus'}" th:text="${bloomTodayMessage}">小さな一歩も、書き残すとちゃんと芽になります。</p>
+          <p data-course-content="calm" th:hidden="${theme != 'focus'}" th:text="${groveTodayMessage}">深くなくても大丈夫。静かに残すことが次の集中につながります。</p>
+        </div>
         <div class="home-course-note" data-course-content="cute" th:hidden="${theme == 'focus'}">
           <span class="home-note-icon" aria-hidden="true"></span>
-          <p>かわいいコースでは、明るいカードと丸みのあるボタンで、気軽に続けやすいホームにしています。</p>
+          <p>Bloomは、できたことを明るく集めて、記録を気軽に続けるコースです。</p>
         </div>
         <div class="home-course-note" data-course-content="calm" th:hidden="${theme != 'focus'}">
           <span class="home-note-icon" aria-hidden="true"></span>
-          <p>落ち着きコースでは、広めの余白と穏やかなカードで、自分のペースの記録に向き合えるホームにしています。</p>
+          <p>Groveは、静かな集中と振り返りを自分のペースで積み重ねるコースです。</p>
         </div>
         <div class="focus-routine-list" data-course-content="calm" th:hidden="${theme != 'focus'}">
           <span>整える</span>
@@ -56,7 +62,7 @@
         <div class="hero-actions dashboard-hero-actions">
           <a href="#new-record" class="btn btn-primary">
             <span data-course-content="cute" th:hidden="${theme == 'focus'}">今日の記録を書く</span>
-            <span data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返りを書く</span>
+            <span data-course-content="calm" th:hidden="${theme != 'focus'}">今日を振り返る</span>
           </a>
           <a th:href="@{/mypage}" class="btn btn-outline">
             <span data-course-content="cute" th:hidden="${theme == 'focus'}">自分の記録を見る</span>
@@ -68,7 +74,7 @@
         <div class="home-overview-head">
           <div>
             <p class="dashboard-panel-label">Current Course</p>
-            <h2 data-course-current-label data-theme-current-label th:text="${theme == 'focus' ? '落ち着きコース' : 'かわいいコース'}">かわいいコース</h2>
+            <h2 data-course-current-label data-theme-current-label th:text="${theme == 'focus' ? 'Grove コース' : 'Bloom コース'}">Bloom コース</h2>
           </div>
           <span class="home-overview-mark" aria-hidden="true"></span>
         </div>
@@ -79,8 +85,8 @@
           <img th:src="@{/images/feature-growth.png}" alt="" />
         </div>
         <p class="dashboard-panel-label">Today’s Progress</p>
-        <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">続けるほど、学びの芽がかわいく育ちます。</h2>
-        <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の進捗を、無理なく習慣にします。</h2>
+        <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">今日の記録が、Bloomの新しい芽になります。</h2>
+        <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の進捗を、Groveに静かに残します。</h2>
         <p class="focus-panel-note" data-course-content="calm" th:hidden="${theme != 'focus'}">短くても残すことで、明日の集中へ戻りやすくなります。</p>
         <div class="home-streak-card">
           <span>現在の継続</span>
@@ -100,6 +106,11 @@
             <strong th:text="|${summary.thisWeekCount()}件|">3件</strong>
           </article>
         </div>
+        <div class="home-latest-record" th:if="${not #lists.isEmpty(recentRecords)}" th:with="latestRecord=${recentRecords[0]}">
+          <span>最近の記録</span>
+          <strong th:text="${latestRecord.title}">英文法 Unit 5 を復習</strong>
+          <small th:text="|${#temporals.format(latestRecord.date, 'M/d')} ・ ${latestRecord.minutes}分|">5/8 ・ 45分</small>
+        </div>
         <p class="dashboard-panel-note" th:if="${summary.totalCount() == 0}">まずは1件、今日の学びを残してみましょう。</p>
       </aside>
     </section>
@@ -107,8 +118,8 @@
     <section class="home-section-heading">
       <div>
         <p class="section-label">Overview</p>
-        <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">今日見るところ</h2>
-        <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返り</h2>
+        <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">Bloomの今日</h2>
+        <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">Groveの今日</h2>
       </div>
       <span class="records-count">記録・統計・継続をまとめて確認</span>
     </section>
@@ -153,7 +164,7 @@
         <span class="home-action-icon" aria-hidden="true"></span>
         <span class="home-action-body">
           <strong data-course-content="cute" th:hidden="${theme == 'focus'}">今日の記録を入力</strong>
-          <strong data-course-content="calm" th:hidden="${theme != 'focus'}">静かに記録する</strong>
+          <strong data-course-content="calm" th:hidden="${theme != 'focus'}">今日を静かに記録</strong>
           <span data-course-content="cute" th:hidden="${theme == 'focus'}">学習内容と時間をすぐに残せます。</span>
           <span data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返りを短く整えて残せます。</span>
         </span>
@@ -162,7 +173,7 @@
         <span class="home-action-icon" aria-hidden="true"></span>
         <span class="home-action-body">
           <strong data-course-content="cute" th:hidden="${theme == 'focus'}">統計と履歴を見る</strong>
-          <strong data-course-content="calm" th:hidden="${theme != 'focus'}">自分のペースで続ける</strong>
+          <strong data-course-content="calm" th:hidden="${theme != 'focus'}">Groveの歩みを見る</strong>
           <span data-course-content="cute" th:hidden="${theme == 'focus'}">自分の記録、継続日数、カテゴリ別の積み重ねを確認できます。</span>
           <span data-course-content="calm" th:hidden="${theme != 'focus'}">継続日数とカテゴリの偏りを落ち着いて確認できます。</span>
         </span>
@@ -185,8 +196,8 @@
         <div class="section-heading-inline">
           <div>
             <p class="section-label">New Record</p>
-            <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">記録投稿フォーム</h2>
-            <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">今日の振り返り</h2>
+            <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">Bloomに今日を残す</h2>
+            <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">Groveに今日を残す</h2>
           </div>
         </div>
         <div class="record-form-intro">
@@ -235,8 +246,8 @@
 
           <div class="record-form-actions">
             <button type="submit" class="btn btn-primary wide record-submit">
-              <span data-course-content="cute" th:hidden="${theme == 'focus'}">記録を保存する</span>
-              <span data-course-content="calm" th:hidden="${theme != 'focus'}">静かに記録する</span>
+              <span data-course-content="cute" th:hidden="${theme == 'focus'}">Bloomに保存する</span>
+              <span data-course-content="calm" th:hidden="${theme != 'focus'}">Groveに保存する</span>
               <small data-course-content="cute" th:hidden="${theme == 'focus'}">マイページにすぐ反映されます</small>
               <small data-course-content="calm" th:hidden="${theme != 'focus'}">自分のペースで続けるために保存します</small>
             </button>
@@ -249,8 +260,8 @@
           <div class="section-heading-inline compact-heading">
             <div>
               <p class="section-label">Recent Records</p>
-              <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">最近の自分の記録</h2>
-              <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">最近の振り返り</h2>
+              <h2 data-course-content="cute" th:hidden="${theme == 'focus'}">最近のBloom</h2>
+              <h2 data-course-content="calm" th:hidden="${theme != 'focus'}">最近のGrove</h2>
             </div>
             <a th:href="@{/mypage}" class="text-link">すべて見る</a>
           </div>
