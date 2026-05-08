@@ -117,7 +117,32 @@
           <span class="records-count" th:text="|表示${#lists.size(records)}件 / 全${totalRecordsCount}件|">表示8件 / 全12件</span>
         </div>
 
-        <div class="empty-state" th:if="${#lists.isEmpty(records)}">
+        <div class="empty-state has-visual zero-record-state" th:if="${#lists.isEmpty(records) and totalRecordsCount == 0}">
+          <div class="empty-state-visual zero-record-visual" aria-hidden="true">
+            <svg data-course-content="cute" th:hidden="${theme == 'focus'}" viewBox="0 0 96 96" role="img">
+              <circle class="empty-svg-soft" cx="48" cy="48" r="40" />
+              <path class="empty-svg-accent" d="M48 27c6 0 9 7 5 12 8-2 14 4 12 11-2 8-11 9-16 3 1 8-5 13-12 10-7-4-6-13 1-16-8-2-10-11-4-16 4-4 9-3 14-4Z" />
+              <circle class="empty-svg-core" cx="47" cy="47" r="8" />
+            </svg>
+            <svg data-course-content="calm" th:hidden="${theme != 'focus'}" viewBox="0 0 96 96" role="img">
+              <circle class="empty-svg-soft" cx="48" cy="48" r="40" />
+              <path class="empty-svg-accent" d="M35 62c20-5 30-18 34-34-18 3-34 13-39 33 12-8 23-16 34-25" />
+              <path class="empty-svg-core" d="M48 64c-8-12-17-18-28-20 1 14 10 24 26 25" />
+            </svg>
+          </div>
+          <div>
+            <h3 data-course-content="cute" th:hidden="${theme == 'focus'}">最初の花を咲かせてみましょう 🌸</h3>
+            <h3 data-course-content="calm" th:hidden="${theme != 'focus'}">静かな記録を始めてみましょう 🌿</h3>
+            <p data-course-content="cute" th:hidden="${theme == 'focus'}">まだ投稿された記録はありません。最初の学びを残すと、ここにBloomの記録が表示されます。</p>
+            <p data-course-content="calm" th:hidden="${theme != 'focus'}">まだ投稿された記録はありません。短い一文から、Groveの記録を始められます。</p>
+            <div class="search-actions">
+              <a th:href="@{/dashboard} + '#new-record'" class="btn btn-primary" th:if="${isLoggedIn}">記録を入力する</a>
+              <a th:href="@{/login}" class="btn btn-primary" th:unless="${isLoggedIn}">ログインして記録する</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(records) and totalRecordsCount > 0}">
           <h3>条件に合う記録が見つかりませんでした。</h3>
           <p>キーワードやカテゴリを変えて検索してみてください。ログイン中なら、新しい記録を投稿できます。</p>
           <div class="search-actions">

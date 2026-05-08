@@ -53,7 +53,8 @@ public class RecordController {
         }
 
         recordService.addRecord(user, recordForm);
-        redirectAttributes.addFlashAttribute("successMessage", "記録を投稿しました。積み重ねがまた1つ増えました。");
+        redirectAttributes.addFlashAttribute("recordComplete", true);
+        redirectAttributes.addFlashAttribute("successMessage", successMessageFor(resolveTheme(user, theme)));
         return "redirect:/mypage";
     }
 
@@ -128,5 +129,12 @@ public class RecordController {
             return userService.resolveTheme(user);
         }
         return userService.normalizeTheme(theme);
+    }
+
+    private String successMessageFor(String theme) {
+        if ("focus".equals(theme)) {
+            return "今日の記録を静かに残しました 🌿";
+        }
+        return "今日の花がひとつ咲きました 🌸";
     }
 }

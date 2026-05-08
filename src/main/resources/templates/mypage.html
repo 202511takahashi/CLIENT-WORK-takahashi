@@ -25,8 +25,14 @@
     </nav>
   </header>
   <main class="app-main">
-    <div class="flash-message success record-complete-message" th:if="${successMessage}" th:text="${successMessage}">成功</div>
-    <div class="flash-message error" th:if="${errorMessage}" th:text="${errorMessage}">エラー</div>
+    <div class="flash-message success record-complete-message" th:if="${successMessage}" th:classappend="${recordComplete} ? ' is-record-complete'">
+      <span class="flash-icon" aria-hidden="true"></span>
+      <span th:text="${successMessage}">成功</span>
+    </div>
+    <div class="flash-message error" th:if="${errorMessage}">
+      <span class="flash-icon" aria-hidden="true"></span>
+      <span th:text="${errorMessage}">エラー</span>
+    </div>
     <section class="section-card dashboard-hero app-hero">
       <div class="dashboard-hero-copy">
         <p class="hero-badge">My Page</p>
@@ -136,14 +142,25 @@
         </div>
         <span class="records-count" th:text="|${#lists.size(myRecords)}件|">8件</span>
       </div>
-      <div class="empty-state has-visual" th:if="${#lists.isEmpty(myRecords)}">
-        <div class="empty-state-visual">
-          <img th:src="@{/images/feature-record.png}" alt="" />
+      <div class="empty-state has-visual zero-record-state" th:if="${#lists.isEmpty(myRecords)}">
+        <div class="empty-state-visual zero-record-visual" aria-hidden="true">
+          <svg data-course-content="cute" th:hidden="${theme == 'focus'}" viewBox="0 0 96 96" role="img">
+            <circle class="empty-svg-soft" cx="48" cy="48" r="40" />
+            <path class="empty-svg-accent" d="M48 27c6 0 9 7 5 12 8-2 14 4 12 11-2 8-11 9-16 3 1 8-5 13-12 10-7-4-6-13 1-16-8-2-10-11-4-16 4-4 9-3 14-4Z" />
+            <circle class="empty-svg-core" cx="47" cy="47" r="8" />
+          </svg>
+          <svg data-course-content="calm" th:hidden="${theme != 'focus'}" viewBox="0 0 96 96" role="img">
+            <circle class="empty-svg-soft" cx="48" cy="48" r="40" />
+            <path class="empty-svg-accent" d="M35 62c20-5 30-18 34-34-18 3-34 13-39 33 12-8 23-16 34-25" />
+            <path class="empty-svg-core" d="M48 64c-8-12-17-18-28-20 1 14 10 24 26 25" />
+          </svg>
         </div>
         <div>
-          <h3>まだ記録がありません。</h3>
-          <p>ダッシュボードから今日の学びを投稿すると、ここに自分だけの履歴が蓄積されます。</p>
-          <a th:href="@{/dashboard}" class="btn btn-primary">最初の記録を投稿する</a>
+          <h3 data-course-content="cute" th:hidden="${theme == 'focus'}">最初の花を咲かせてみましょう 🌸</h3>
+          <h3 data-course-content="calm" th:hidden="${theme != 'focus'}">静かな記録を始めてみましょう 🌿</h3>
+          <p data-course-content="cute" th:hidden="${theme == 'focus'}">まだ履歴は空です。今日できたことをひとつ残すと、ここにBloomの歩みが増えていきます。</p>
+          <p data-course-content="calm" th:hidden="${theme != 'focus'}">まだ履歴は空です。短い振り返りから、Groveに静かな積み重ねを作れます。</p>
+          <a th:href="@{/dashboard} + '#new-record'" class="btn btn-primary">記録を入力する</a>
         </div>
       </div>
       <div class="records-list" th:unless="${#lists.isEmpty(myRecords)}">

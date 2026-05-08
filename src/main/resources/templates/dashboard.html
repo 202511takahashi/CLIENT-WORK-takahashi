@@ -189,7 +189,10 @@
       </a>
     </section>
 
-    <div class="flash-message success record-complete-message" th:if="${successMessage}" th:text="${successMessage}">成功</div>
+    <div class="flash-message success record-complete-message" th:if="${successMessage}" th:classappend="${recordComplete} ? ' is-record-complete'">
+      <span class="flash-icon" aria-hidden="true"></span>
+      <span th:text="${successMessage}">成功</span>
+    </div>
 
     <section class="dashboard-grid dashboard-grid-wide">
       <section class="section-card dashboard-section record-entry-section" id="new-record">
@@ -238,6 +241,40 @@
             <p class="field-error" th:if="${#fields.hasErrors('minutes')}" th:errors="*{minutes}">error</p>
           </div>
 
+          <fieldset class="form-field form-field-full mood-field">
+            <legend>今日の気分</legend>
+            <div class="mood-options" aria-label="今日の気分を選択">
+              <div class="mood-option">
+                <input class="mood-radio" id="mood-bright" type="radio" name="mood" value="bright" checked />
+                <label class="mood-choice" for="mood-bright">
+                  <span class="mood-emoji" aria-hidden="true">😊</span>
+                  <span>明るい</span>
+                </label>
+              </div>
+              <div class="mood-option">
+                <input class="mood-radio" id="mood-calm" type="radio" name="mood" value="calm" />
+                <label class="mood-choice" for="mood-calm">
+                  <span class="mood-emoji" aria-hidden="true">😌</span>
+                  <span>落ち着き</span>
+                </label>
+              </div>
+              <div class="mood-option">
+                <input class="mood-radio" id="mood-grow" type="radio" name="mood" value="grow" />
+                <label class="mood-choice" for="mood-grow">
+                  <span class="mood-emoji" aria-hidden="true">🌱</span>
+                  <span>成長</span>
+                </label>
+              </div>
+              <div class="mood-option">
+                <input class="mood-radio" id="mood-cloud" type="radio" name="mood" value="cloud" />
+                <label class="mood-choice" for="mood-cloud">
+                  <span class="mood-emoji" aria-hidden="true">☁️</span>
+                  <span>ゆっくり</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
           <div class="form-field form-field-full">
             <label for="record-memo">ひとことメモ</label>
             <textarea id="record-memo" th:field="*{memo}" placeholder="今日の気づきや手応えを1文で残しましょう"></textarea>
@@ -265,13 +302,25 @@
             </div>
             <a th:href="@{/mypage}" class="text-link">すべて見る</a>
           </div>
-          <div class="empty-state compact has-visual" th:if="${#lists.isEmpty(recentRecords)}">
-            <div class="empty-state-visual">
-              <img th:src="@{/images/feature-record.png}" alt="" />
+          <div class="empty-state compact has-visual zero-record-state" th:if="${#lists.isEmpty(recentRecords)}">
+            <div class="empty-state-visual zero-record-visual" aria-hidden="true">
+              <svg data-course-content="cute" th:hidden="${theme == 'focus'}" viewBox="0 0 96 96" role="img">
+                <circle class="empty-svg-soft" cx="48" cy="48" r="40" />
+                <path class="empty-svg-accent" d="M48 27c6 0 9 7 5 12 8-2 14 4 12 11-2 8-11 9-16 3 1 8-5 13-12 10-7-4-6-13 1-16-8-2-10-11-4-16 4-4 9-3 14-4Z" />
+                <circle class="empty-svg-core" cx="47" cy="47" r="8" />
+              </svg>
+              <svg data-course-content="calm" th:hidden="${theme != 'focus'}" viewBox="0 0 96 96" role="img">
+                <circle class="empty-svg-soft" cx="48" cy="48" r="40" />
+                <path class="empty-svg-accent" d="M35 62c20-5 30-18 34-34-18 3-34 13-39 33 12-8 23-16 34-25" />
+                <path class="empty-svg-core" d="M48 64c-8-12-17-18-28-20 1 14 10 24 26 25" />
+              </svg>
             </div>
             <div>
-              <h3>まだ記録がありません。</h3>
-              <p>最初の記録を投稿すると、ここに最近の学習ログが表示されます。短いメモでも、続けるほど振り返りやすくなります。</p>
+              <h3 data-course-content="cute" th:hidden="${theme == 'focus'}">最初の花を咲かせてみましょう 🌸</h3>
+              <h3 data-course-content="calm" th:hidden="${theme != 'focus'}">静かな記録を始めてみましょう 🌿</h3>
+              <p data-course-content="cute" th:hidden="${theme == 'focus'}">1分でも、ひとことでも大丈夫。最初の記録がBloomの入口になります。</p>
+              <p data-course-content="calm" th:hidden="${theme != 'focus'}">短く残すだけで、次に戻る場所ができます。Groveに今日の一歩を置きましょう。</p>
+              <a href="#new-record" class="btn btn-primary">記録を入力する</a>
             </div>
           </div>
           <div class="dashboard-log-list" th:unless="${#lists.isEmpty(recentRecords)}">
